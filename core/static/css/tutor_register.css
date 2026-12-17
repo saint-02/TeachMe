@@ -1,0 +1,243 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263449;
+    padding: 40px 20px;
+}
+
+.registration-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.registration-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    display: inline-block;
+    font-size: 27px;
+    font-weight: 800;
+    color: #183b70;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.logo span {
+    color: #2477e8;
+}
+
+.registration-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #183b70;
+}
+
+.registration-header p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.registration-form {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(20, 50, 90, 0.06);
+}
+
+.form-section {
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e9eef5;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading > span {
+    width: 42px;
+    height: 42px;
+    background: #eaf2ff;
+    color: #2477e8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    color: #183b70;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #8290a3;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #35445a;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce4ef;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #263449;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #2477e8;
+    box-shadow: 0 0 0 3px rgba(36, 119, 232, 0.1);
+}
+
+.form-group small {
+    color: #8995a6;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form-group ul.errorlist {
+    list-style: none;
+    color: #d93025;
+    font-size: 12px;
+}
+
+.form-errors {
+    background: #fff0f0;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.messages p {
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.messages .success {
+    background: #e8f7ed;
+    color: #24733b;
+}
+
+.messages .error {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.form-footer {
+    text-align: center;
+}
+
+.form-footer > p:first-child {
+    color: #8491a3;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background: #2477e8;
+    border: none;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-button:hover {
+    background: #185fbe;
+}
+
+.login-link {
+    margin-top: 20px;
+    color: #718096;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .registration-form {
+        padding: 22px 17px;
+    }
+
+    .registration-header h1 {
+        font-size: 24px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+}

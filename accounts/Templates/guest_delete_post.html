@@ -1,0 +1,55 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Post | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/guest_posts.css' %}">
+</head>
+
+<body>
+
+    <main class="delete-container">
+
+        <div class="delete-card">
+
+            <div class="warning-icon">!</div>
+
+            <h1>Delete Article?</h1>
+
+            <p>
+                Are you sure you want to delete
+                <strong>{{ post.title }}</strong>?
+            </p>
+
+            <p class="warning-text">
+                This action cannot be undone. Your article will be permanently deleted.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="delete-actions">
+
+                    <a href="{% url 'guest_posts' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="confirm-delete-btn">
+                        Yes, Delete
+                    </button>
+
+                </div>
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

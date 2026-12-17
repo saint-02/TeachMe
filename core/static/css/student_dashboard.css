@@ -1,0 +1,442 @@
+
+/* =================================
+   1. GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --background: #f8fafc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --secondary-text: #64748b;
+    --border: #e2e8f0;
+    --danger: #ef4444;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+/* =================================
+   2. TOP HEADER
+================================= */
+
+.top-header {
+    height: 78px;
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* =================================
+   3. HEADER ACTIONS
+================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 12px;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+.header-icon:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.icon {
+    font-size: 21px;
+    font-style: normal;
+}
+
+/* Unread message indicator */
+
+.message-indicator {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+
+    width: 10px;
+    height: 10px;
+
+    background: var(--danger);
+    border: 2px solid var(--white);
+    border-radius: 50%;
+}
+
+/* =================================
+   4. MAIN CONTENT
+================================= */
+
+.main-content {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+    padding: 45px 35px;
+}
+
+/* =================================
+   5. DASHBOARD HEADING
+================================= */
+
+.dashboard-heading {
+    margin-bottom: 35px;
+}
+
+.page-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.dashboard-heading h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin-bottom: 10px;
+}
+
+.page-description {
+    color: var(--secondary-text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =================================
+   6. MODULE GRID
+================================= */
+
+.modules-section {
+    width: 100%;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Module cards when connected to database */
+
+.module-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.module-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+    transform: translateY(-4px);
+}
+
+.module-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.module-card p {
+    font-size: 13px;
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
+/* =================================
+   7. EMPTY MODULE STATE
+================================= */
+
+.empty-modules {
+    grid-column: 1 / -1;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    min-height: 330px;
+    padding: 55px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 20px;
+    font-size: 35px;
+
+    margin-bottom: 22px;
+}
+
+.empty-modules h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.empty-modules p {
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.7;
+
+    max-width: 440px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   8. EXPLORE BUTTON
+================================= */
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 25px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border-radius: 10px;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.explore-btn:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   9. BOTTOM NAVIGATION
+================================= */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 82px;
+
+    background: var(--white);
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+
+    z-index: 200;
+}
+
+.nav-item {
+    min-width: 75px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    color: var(--secondary-text);
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+.nav-icon {
+    font-size: 23px;
+    transition: transform 0.25s ease;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+}
+
+.nav-item:hover .nav-icon {
+    transform: translateY(-3px);
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* =================================
+   10. TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding: 35px 25px;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bottom-navigation {
+        gap: 55px;
+    }
+}
+
+/* =================================
+   11. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding-bottom: 85px;
+    }
+
+    .top-header {
+        height: 68px;
+        padding: 0 18px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .header-actions {
+        gap: 11px;
+    }
+
+    .header-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .main-content {
+        padding: 30px 17px;
+    }
+
+    .dashboard-heading {
+        margin-bottom: 27px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 24px;
+    }
+
+    .page-description {
+        font-size: 13px;
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .empty-modules {
+        min-height: 290px;
+        padding: 35px 18px;
+    }
+
+    .empty-modules h3 {
+        font-size: 18px;
+    }
+
+    .empty-modules p {
+        font-size: 13px;
+    }
+
+    .bottom-navigation {
+        height: 72px;
+        justify-content: space-around;
+        gap: 0;
+        padding: 0 8px;
+    }
+
+    .nav-item {
+        min-width: 60px;
+        font-size: 11px;
+    }
+
+    .nav-icon {
+        font-size: 21px;
+    }
+}

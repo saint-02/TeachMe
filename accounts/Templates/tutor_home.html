@@ -1,0 +1,363 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tutor Home | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/tutor_home.css' %}">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-navigation">
+
+        <a href="{% url 'tutor_home' %}" class="logo">
+            Teach<span>Me</span>
+        </a>
+
+        <div class="top-actions">
+
+            <a href="#" class="top-icon" title="Notifications">
+                <span>♧</span>
+                <i class="notification-dot"></i>
+            </a>
+
+            <a href="#" class="top-icon" title="Messages">
+                ✉
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">TUTOR PORTAL</span>
+
+                <h1>
+                    Welcome back,
+                    {% if request.user.first_name %}
+                        {{ request.user.first_name }}
+                    {% else %}
+                        {{ request.user.username }}
+                    {% endif %}
+                </h1>
+
+                <p>
+                    Connect with fellow tutors, share knowledge
+                    and discover what's happening on TeachMe.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Find Tutors</h2>
+                    <p>Discover and connect with other educators.</p>
+                </div>
+            </div>
+
+            <form method="GET" action="#" class="search-form">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by tutor name, subject or profession..."
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- DISCOVER TUTORS -->
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Discover Tutors</h2>
+                    <p>Meet educators and explore their expertise.</p>
+                </div>
+
+                <a href="#" class="view-all">View All</a>
+
+            </div>
+
+
+            <div class="tutor-grid">
+
+
+                <!-- TUTOR CARD 1 -->
+                <article class="tutor-card">
+
+                    <div class="tutor-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500"
+                            alt="Tutor profile"
+                        >
+                    </div>
+
+                    <div class="tutor-details">
+
+                        <h3>John Smith</h3>
+
+                        <p class="tutor-profession">
+                            Mathematics Tutor
+                        </p>
+
+                        <p class="tutor-subjects">
+                            Mathematics · Statistics
+                        </p>
+
+                        <div class="tutor-rating">
+                            <span>★★★★★</span>
+                            <small>5.0</small>
+                        </div>
+
+                        <a href="#" class="profile-button">
+                            View Profile
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TUTOR CARD 2 -->
+                <article class="tutor-card">
+
+                    <div class="tutor-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500"
+                            alt="Tutor profile"
+                        >
+                    </div>
+
+                    <div class="tutor-details">
+
+                        <h3>Sarah Williams</h3>
+
+                        <p class="tutor-profession">
+                            English Lecturer
+                        </p>
+
+                        <p class="tutor-subjects">
+                            English · Communication
+                        </p>
+
+                        <div class="tutor-rating">
+                            <span>★★★★☆</span>
+                            <small>4.5</small>
+                        </div>
+
+                        <a href="#" class="profile-button">
+                            View Profile
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TUTOR CARD 3 -->
+                <article class="tutor-card">
+
+                    <div class="tutor-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500"
+                            alt="Tutor profile"
+                        >
+                    </div>
+
+                    <div class="tutor-details">
+
+                        <h3>David Johnson</h3>
+
+                        <p class="tutor-profession">
+                            Computer Science Tutor
+                        </p>
+
+                        <p class="tutor-subjects">
+                            Programming · ICT
+                        </p>
+
+                        <div class="tutor-rating">
+                            <span>★★★★☆</span>
+                            <small>4.0</small>
+                        </div>
+
+                        <a href="#" class="profile-button">
+                            View Profile
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- LATEST NEWS AND POSTS -->
+        <section class="content-section news-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Latest News & Posts</h2>
+                    <p>Stay updated with news and educational content from the TeachMe community.</p>
+                </div>
+
+                <a href="{% url 'guest_news' %}" class="view-all">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="news-list">
+
+                {% for post in news_posts %}
+
+                    <article class="news-card">
+
+                        <!-- POST IMAGE -->
+                        <div class="news-image-container">
+
+                            {% if post.image %}
+
+                                <img
+                                    src="{{ post.image.url }}"
+                                    alt="{{ post.title }}"
+                                    class="news-image"
+                                >
+
+                            {% else %}
+
+                                <div class="news-image news-image-placeholder">
+                                    <span>TeachMe</span>
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- POST INFORMATION -->
+                        <div class="news-content">
+
+                            <span class="news-category">
+                                {{ post.category }}
+                            </span>
+
+                            <h3>{{ post.title }}</h3>
+
+                            <p class="news-description">
+                                {{ post.content|striptags|truncatewords:25 }}
+                            </p>
+
+
+                            <div class="news-footer">
+
+                                <span class="news-date">
+                                    {{ post.created_at|date:"d F Y" }}
+                                </span>
+
+                                <a href="{% url 'guest_news' %}" class="read-more">
+                                    Read More →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="empty-news">
+
+                        <div class="empty-news-icon">📰</div>
+
+                        <h3>No news articles yet</h3>
+
+                        <p>
+                            News and educational posts published by the
+                            TeachMe community will appear here.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'tutor_home' %}" class="nav-item active">
+
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+
+        </a>
+
+
+        <a href="{% url 'tutor_dashboard' %}" class="nav-item">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+
+        <a href="{% url 'tutor_posts' %}" class="nav-item">
+
+            <span class="nav-icon">✎</span>
+            <span>Post</span>
+
+        </a>
+
+
+        <a href="{% url 'tutor_profile' %}" class="nav-item">
+
+            <span class="nav-icon">♙</span>
+            <span>Profile</span>
+
+        </a>
+
+    </nav>
+
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+
+
+/* ==============================
+   GENERAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   HEADER
+================================= */
+
+.register-header {
+    width: 100%;
+    padding: 20px 7%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+
+/* ==============================
+   REGISTRATION CONTAINER
+================================= */
+
+.register-container {
+    max-width: 1000px;
+    width: 90%;
+    margin: 45px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==============================
+   PAGE HEADING
+================================= */
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.register-heading span {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.register-heading h1 {
+    font-size: 30px;
+    color: #0f172a;
+    margin: 10px 0;
+}
+
+.register-heading p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   FORM SECTIONS
+================================= */
+
+.form-section {
+    margin-bottom: 35px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section h2 {
+    font-size: 19px;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.form-section > p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+
+/* ==============================
+   FORM GRID
+================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+
+/* ==============================
+   INPUTS AND SELECTS
+================================= */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* ==============================
+   PHONE INPUT
+================================= */
+
+.phone-input {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.phone-input select {
+    width: 115px;
+    flex-shrink: 0;
+}
+
+.phone-input input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ==============================
+   VALIDATION ERRORS
+================================= */
+
+.form-group ul.errorlist {
+    list-style: none;
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 12px;
+}
+
+.form-errors {
+    padding: 13px 16px;
+    margin-bottom: 22px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.form-errors ul {
+    padding-left: 18px;
+}
+
+
+/* ==============================
+   SUCCESS AND ERROR MESSAGES
+================================= */
+
+.messages {
+    margin-bottom: 25px;
+}
+
+.messages p {
+    padding: 13px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.messages .success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.messages .error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* ==============================
+   REGISTER BUTTON
+================================= */
+
+.register-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+
+/* ==============================
+   LOGIN PROMPT
+================================= */
+
+.login-prompt {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.login-prompt a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    .register-container {
+        padding: 30px 25px;
+        margin: 30px auto;
+    }
+
+    .register-heading h1 {
+        font-size: 25px;
+    }
+
+    .form-grid {
+        gap: 18px;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    .register-header {
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .back-link {
+        font-size: 12px;
+    }
+
+    .register-container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 25px 18px;
+        border-radius: 8px;
+    }
+
+    .register-heading {
+        margin-bottom: 30px;
+    }
+
+    .register-heading h1 {
+        font-size: 23px;
+    }
+
+    .register-heading p {
+        font-size: 13px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-section h2 {
+        font-size: 17px;
+    }
+
+    .form-section > p {
+        font-size: 12px;
+    }
+
+    .phone-input select {
+        width: 105px;
+    }
+
+    .register-button {
+        height: 48px;
+        font-size: 14px;
+    }
+
+}

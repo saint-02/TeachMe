@@ -1,0 +1,143 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>News | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/guest_news.css' %}">
+</head>
+
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+        <div class="logo">
+            Teach<span>Me</span>
+        </div>
+
+        <div class="header-right">
+            <span class="welcome-text">Guest Portal</span>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="news-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">STAY INFORMED</p>
+            <h1>Latest News</h1>
+            <p>
+                Explore educational updates, technology news,
+                scholarships and opportunities.
+            </p>
+        </section>
+
+
+        <!-- NEWS ARTICLES -->
+        <section class="news-section">
+
+            {% if articles %}
+
+                <div class="news-grid">
+
+                    {% for article in articles %}
+
+                        <article class="news-card">
+
+                            {% if article.image %}
+                                <div class="news-image">
+                                    <img src="{{ article.image.url }}"
+                                         alt="{{ article.title }}">
+                                </div>
+                            {% else %}
+                                <div class="news-image image-placeholder">
+                                    <span>TeachMe News</span>
+                                </div>
+                            {% endif %}
+
+                            <div class="news-content">
+
+                                <div class="article-category">
+                                    {{ article.get_category_display }}
+                                </div>
+
+                                <h2>{{ article.title }}</h2>
+
+                                <p class="article-description">
+                                    {{ article.content|truncatewords:30 }}
+                                </p>
+
+                                <div class="article-meta">
+                                    <span>
+                                        By {{ article.author.username }}
+                                    </span>
+
+                                    <span>
+                                        {% if article.published_at %}
+                                            {{ article.published_at|date:"d M Y" }}
+                                        {% else %}
+                                            {{ article.created_at|date:"d M Y" }}
+                                        {% endif %}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">📰</div>
+                    <h2>No News Available</h2>
+                    <p>
+                        There are currently no published articles.
+                        Please check again later.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'guest_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'guest_news' %}" class="nav-item active">
+            <span class="nav-icon">📰</span>
+            <span>News</span>
+        </a>
+
+        <a href="{% url 'guest_posts' %}" class="nav-item">
+            <span class="nav-icon">📝</span>
+            <span>My Posts</span>
+        </a>
+
+        <a href="{% url 'guest_profile' %}" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>
+

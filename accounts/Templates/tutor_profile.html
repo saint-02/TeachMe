@@ -1,0 +1,306 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/tutor_profile.css' %}">
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <a href="{% url 'tutor_home' %}" class="logo">
+        Teach<span>Me</span>
+    </a>
+
+    <div class="header-actions">
+        <a href="#" title="Notifications">🔔</a>
+        <a href="#" title="Messages">✉</a>
+    </div>
+
+</header>
+
+<a href="{% url 'tutor_add_module' %}" class="add-module-btn">
+    + Add New Module
+</a>
+<main class="profile-container">
+
+    <a href="{% url 'tutor_home' %}" class="back-link">
+        ← Back to Home
+    </a>
+
+    <!-- PROFILE HEADER -->
+    <section class="profile-header">
+
+        <div class="profile-main">
+
+            <div class="profile-picture">
+                {% if profile.user.first_name %}
+                    {{ profile.user.first_name|first|upper }}
+                {% else %}
+                    {{ profile.user.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <div class="profile-heading">
+
+                <p class="profile-label">MY PROFESSIONAL PROFILE</p>
+
+                <h1>
+                    {{ profile.user.get_full_name|default:profile.user.username }}
+                </h1>
+
+                <p class="professional-title">
+                    {{ profile.professional_title|default:profile.profession|default:"Tutor" }}
+                </p>
+
+                <p class="profile-location">
+                    {{ profile.city }}{% if profile.city and profile.country %}, {% endif %}{{ profile.country }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <a href="#" class="edit-profile-button">
+            Edit Profile
+        </a>
+
+        <div class="profile-stats">
+
+            <div class="stat-item">
+                <strong>{{ modules.count }}</strong>
+                <span>Teaching Modules</span>
+            </div>
+
+            <div class="stat-item">
+                <strong>{{ profile.years_of_experience|default:"—" }}</strong>
+                <span>Years of Experience</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT ME -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+            <h2>About Me</h2>
+        </div>
+
+        <p class="section-description">
+            {% if profile.professional_summary %}
+                {{ profile.professional_summary|linebreaksbr }}
+            {% else %}
+                You have not added your professional summary yet.
+            {% endif %}
+        </p>
+
+    </section>
+
+
+    <!-- TEACHING MODULES -->
+    
+<!-- TEACHING MODULES -->
+<section class="profile-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Teaching Modules</h2>
+            <span>{{ modules.count }} Modules</span>
+        </div>
+
+        <a href="{% url 'tutor_add_module' %}" class="add-module-btn">
+            + Add Module
+        </a>
+    </div>
+
+    <div class="module-grid">
+
+        {% for module in modules %}
+
+            <article class="module-card">
+
+                <div class="module-card-top">
+
+                    <span class="module-category">
+                        {{ module.category }}
+                    </span>
+
+                    <span class="module-status">
+                        {{ module.get_status_display }}
+                    </span>
+
+                </div>
+
+                <h3>{{ module.name }}</h3>
+
+                <p class="module-format">
+                    Lesson format:
+                    {{ module.get_teaching_method_display }}
+                </p>
+
+                <p class="module-price">
+                    N$ {{ module.price|floatformat:2 }}
+                </p>
+
+                <div class="module-actions">
+
+                    <a href="{% url 'tutor_module_management' module.id %}"
+                       class="manage-module-btn">
+                        Manage
+                    </a>
+
+                    <a href="{% url 'tutor_edit_module' module.id %}"
+                       class="edit-module-btn">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'tutor_delete_module' module.id %}"
+                       class="delete-module-btn">
+                        Delete
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>No modules added yet</h3>
+                <p>Add your first teaching module to showcase your services.</p>
+
+                <a href="{% url 'tutor_add_module' %}">
+                    Add Your First Module
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+    <!-- TEACHING INFORMATION -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+            <h2>Teaching Information</h2>
+        </div>
+
+        <div class="information-grid">
+
+            <div class="information-item">
+                <span>Teaching Methodology</span>
+                <p>{{ profile.teaching_methodology|default:"Not provided" }}</p>
+            </div>
+
+            <div class="information-item">
+                <span>Teaching Languages</span>
+                <p>{{ profile.teaching_languages|default:"Not provided" }}</p>
+            </div>
+
+            <div class="information-item">
+                <span>Teaching Levels</span>
+                <p>{{ profile.teaching_levels|default:"Not provided" }}</p>
+            </div>
+
+            <div class="information-item">
+                <span>Lesson Format</span>
+                <p>{{ profile.get_lesson_format_display|default:"Not provided" }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+            <h2>Professional Experience</h2>
+        </div>
+
+        <div class="experience-content">
+
+            <h3>{{ profile.profession|default:"Professional Experience" }}</h3>
+
+            {% if profile.current_organisation %}
+                <p class="organisation">
+                    {{ profile.current_organisation }}
+                </p>
+            {% endif %}
+
+            {% if profile.teaching_experience %}
+                <p>{{ profile.teaching_experience|linebreaksbr }}</p>
+            {% else %}
+                <p class="muted-text">
+                    You have not added your professional experience yet.
+                </p>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="profile-section">
+
+        <div class="section-heading">
+            <h2>Skills</h2>
+        </div>
+
+        <div class="skills-content">
+            {% if profile.skills %}
+                <p>{{ profile.skills|linebreaksbr }}</p>
+            {% else %}
+                <p class="muted-text">No skills have been added yet.</p>
+            {% endif %}
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-navigation">
+
+    <a href="{% url 'tutor_home' %}" class="nav-item">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="{% url 'tutor_dashboard' %}" class="nav-item">
+        <span>▦</span>
+        Dashboard
+    </a>
+
+    <a href="{% url 'tutor_posts' %}" class="nav-item">
+        <span>▤</span>
+        Post
+    </a>
+
+    <a href="{% url 'tutor_profile' %}" class="nav-item active">
+        <span>♙</span>
+        Profile
+    </a>
+
+</nav>
+
+</body>
+</html>

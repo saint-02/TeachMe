@@ -1,0 +1,147 @@
+
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeachMe | News</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_news.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="{% url 'student_home' %}" class="logo">
+            Teach<span>Me</span>
+        </a>
+
+        <div class="header-actions">
+            <a href="#" class="header-icon" aria-label="Notifications">♧</a>
+            <a href="#" class="header-icon" aria-label="Messages">✉</a>
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="news-container">
+
+        <section class="page-heading">
+            <div>
+                <h1>Latest News</h1>
+                <p>
+                    Stay informed with educational news, updates and opportunities.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- News Articles -->
+        <section class="news-section">
+
+            <div class="section-heading">
+                <h2>Recent Articles</h2>
+                <span>{{ articles|length }} articles</span>
+            </div>
+
+            {% if articles %}
+
+                <div class="news-grid">
+
+                    {% for article in articles %}
+
+                        <article class="news-card">
+
+                            {% if article.image %}
+                                <img
+                                    src="{{ article.image.url }}"
+                                    alt="{{ article.title }}"
+                                    class="article-image"
+                                >
+                            {% else %}
+                                <div class="image-placeholder">
+                                    TeachMe News
+                                </div>
+                            {% endif %}
+
+                            <div class="article-content">
+
+                                <span class="category">
+                                    {{ article.get_category_display }}
+                                </span>
+
+                                <h3>{{ article.title }}</h3>
+
+                                <p class="article-excerpt">
+                                    {{ article.content|truncatewords:30 }}
+                                </p>
+
+                                <div class="article-meta">
+                                    <span>
+                                        By {{ article.author.username }}
+                                    </span>
+
+                                    <span>
+                                        {% if article.published_at %}
+                                            {{ article.published_at|date:"d M Y" }}
+                                        {% else %}
+                                            {{ article.created_at|date:"d M Y" }}
+                                        {% endif %}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-news">
+                    <h3>No news articles yet</h3>
+                    <p>
+                        There are currently no published articles.
+                        Please check again later.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- Student Navigation -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'student_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'student_dashboard' %}" class="nav-item">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'student_news' %}" class="nav-item active">
+            <span class="nav-icon">▤</span>
+            <span>Post</span>
+        </a>
+
+        <a href="{% url 'student_profile' %}" class="nav-item">
+            <span class="nav-icon">♙</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

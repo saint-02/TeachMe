@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post | TeachMe</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/tutor_posts.css' %}">
+</head>
+
+<body>
+
+<header class="top-header">
+    <a href="{% url 'tutor_home' %}" class="logo">Teach<span>Me</span></a>
+</header>
+
+<main class="editor-container">
+
+    <a href="{% url 'tutor_posts' %}" class="back-link">
+        ← Back to My Posts
+    </a>
+
+    <div class="editor-heading">
+        <h1>Create a Post</h1>
+        <p>Share knowledge, educational updates and useful information.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="post-form">
+
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="form-errors">
+                Please correct the errors below.
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-fields">
+            <div class="form-field">
+                <label for="{{ form.title.id_for_label }}">Post Title</label>
+                {{ form.title }}
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.category.id_for_label }}">Category</label>
+                {{ form.category }}
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.content.id_for_label }}">Article Content</label>
+                {{ form.content }}
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.image.id_for_label }}">Cover Image</label>
+                {{ form.image }}
+                <small>Upload an image to represent your article. This is optional.</small>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" name="action" value="draft" class="draft-button">
+                Save as Draft
+            </button>
+
+            <button type="submit" name="action" value="publish" class="publish-button">
+                Publish Post
+            </button>
+        </div>
+
+    </form>
+
+</main>
+
+</body>
+</html>

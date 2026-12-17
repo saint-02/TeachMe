@@ -1,0 +1,160 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Modules | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/tutor_dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-navigation">
+
+        <a href="{% url 'tutor_home' %}" class="logo">
+            Teach<span>Me</span>
+        </a>
+
+        <div class="top-actions">
+            <a href="#" class="top-icon" title="Notifications">
+                ♧
+                <span class="notification-dot"></span>
+            </a>
+
+            <a href="#" class="top-icon" title="Messages">
+                ✉
+            </a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <section class="dashboard-heading">
+
+            <div>
+                <span class="page-label">TUTOR WORKSPACE</span>
+
+                <h1>My Modules</h1>
+
+                <p>
+                    Manage the subjects and modules you teach.
+                    Select a module to access its course management area.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- MODULE LIST -->
+        <section class="modules-section">
+
+            <div class="modules-heading">
+
+                <div>
+                    <h2>Your Teaching Modules</h2>
+                    <p>Your registered teaching modules appear here.</p>
+                </div>
+
+                <span class="module-count">
+                    {{ modules|length }} Modules
+                </span>
+
+            </div>
+
+
+            <div class="module-list">
+
+                {% for module in modules %}
+
+                    <a href="{% url 'tutor_module_management' module.id %}" class="module-item">
+
+                        <div class="module-icon">
+                            <span>▤</span>
+                        </div>
+
+                        <div class="module-information">
+
+                            <h3>{{ module.name }}</h3>
+
+                            <div class="module-meta">
+
+                                {% if module.code %}
+                                    <span>{{ module.code }}</span>
+                                {% endif %}
+
+                                {% if module.category %}
+                                    <span class="meta-divider">•</span>
+                                    <span>{{ module.category }}</span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <div class="module-action">
+                            <span>Manage Module</span>
+                            <span class="arrow">→</span>
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="empty-modules">
+
+                        <div class="empty-icon">▤</div>
+
+                        <h3>No modules available</h3>
+
+                        <p>
+                            Modules you teach will appear here once
+                            they have been added to your tutor account.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'tutor_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">▤</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'tutor_posts' %}" class="nav-item">
+            <span class="nav-icon">✎</span>
+            <span>Post</span>
+        </a>
+
+        <a href="{% url 'tutor_profile' %}" class="nav-item">
+            <span class="nav-icon">♙</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

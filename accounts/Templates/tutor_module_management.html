@@ -1,0 +1,262 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ module.name }} | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/tutor_module_management.css' %}">
+</head>
+
+<body>
+
+    <header class="top-header">
+        <a href="{% url 'tutor_home' %}" class="logo">Teach<span>Me</span></a>
+
+        <div class="header-actions">
+            <a href="#" class="header-icon" title="Notifications">🔔</a>
+            <a href="#" class="header-icon" title="Messages">✉</a>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <a href="{% url 'tutor_dashboard' %}" class="back-link">
+            ← Back to My Modules
+        </a>
+
+        <section class="module-heading">
+            <div>
+                <p class="page-label">MODULE MANAGEMENT</p>
+                <h1>{{ module.name }}</h1>
+
+                <div class="module-meta">
+                    {% if module.code %}
+                        <span>{{ module.code }}</span>
+                    {% endif %}
+
+                    {% if module.category %}
+                        <span>{{ module.category }}</span>
+                    {% endif %}
+
+                    <span class="status-label">{{ module.get_status_display }}</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="management-layout">
+
+            <!-- MODULE SIDEBAR -->
+            <aside class="module-sidebar">
+
+                <p class="sidebar-heading">MANAGE MODULE</p>
+
+                <a href="?section=overview"
+                   class="section-link {% if active_section == 'overview' %}active{% endif %}">
+                    <span class="section-icon">▦</span>
+                    Overview
+                </a>
+
+                <a href="?section=students"
+                   class="section-link {% if active_section == 'students' %}active{% endif %}">
+                    <span class="section-icon">♙</span>
+                    Students
+                </a>
+
+                <a href="?section=notes"
+                   class="section-link {% if active_section == 'notes' %}active{% endif %}">
+                    <span class="section-icon">▤</span>
+                    Notes
+                </a>
+
+                <a href="?section=quizzes"
+                   class="section-link {% if active_section == 'quizzes' %}active{% endif %}">
+                    <span class="section-icon">✓</span>
+                    Quizzes
+                </a>
+
+                <a href="?section=assignments"
+                   class="section-link {% if active_section == 'assignments' %}active{% endif %}">
+                    <span class="section-icon">▧</span>
+                    Assignments
+                </a>
+
+                <a href="?section=announcements"
+                   class="section-link {% if active_section == 'announcements' %}active{% endif %}">
+                    <span class="section-icon">◉</span>
+                    Announcements
+                </a>
+
+            </aside>
+
+            <!-- MODULE CONTENT -->
+            <section class="content-panel">
+
+                {% if active_section == 'overview' %}
+
+                    <div class="content-heading">
+                        <div>
+                            <h2>Module Overview</h2>
+                            <p>View the main information about this module.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>About this module</h3>
+
+                        <p class="module-description">
+                            {% if module.description %}
+                                {{ module.description|linebreaksbr }}
+                            {% else %}
+                                No module description has been added yet.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Module Information</h3>
+
+                        <div class="information-grid">
+
+                            <div class="information-item">
+                                <span>Module name</span>
+                                <strong>{{ module.name }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Module code</span>
+                                <strong>{{ module.code|default:"Not provided" }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Category</span>
+                                <strong>{{ module.category|default:"Not provided" }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Duration</span>
+                                <strong>{{ module.duration|default:"Not provided" }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Teaching method</span>
+                                <strong>{{ module.teaching_method|default:"Not provided" }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Price</span>
+                                <strong>N$ {{ module.price }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Maximum students</span>
+                                <strong>{{ module.max_students|default:"Not specified" }}</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span>Publication status</span>
+                                <strong>{{ module.get_status_display }}</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Requirements</h3>
+
+                        <p>
+                            {% if module.requirements %}
+                                {{ module.requirements|linebreaksbr }}
+                            {% else %}
+                                No requirements have been added.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                {% elif active_section == 'students' %}
+
+                    <div class="content-heading">
+                        <div>
+                            <h2>Registered Students</h2>
+                            <p>View students who have been accepted into this module.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-section">
+                        <span>♙</span>
+                        <h3>Students section</h3>
+                        <p>We will build the registered students list here.</p>
+                    </div>
+
+                {% elif active_section == 'notes' %}
+
+                    <div class="content-heading">
+                        <div>
+                            <h2>Module Notes</h2>
+                            <p>Upload and manage learning materials for this module.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-section">
+                        <span>▤</span>
+                        <h3>Notes section</h3>
+                        <p>We will build the notes upload and management features here.</p>
+                    </div>
+
+                {% elif active_section == 'quizzes' %}
+
+                    <div class="content-heading">
+                        <div>
+                            <h2>Quizzes</h2>
+                            <p>Create and manage quizzes for your students.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-section">
+                        <span>✓</span>
+                        <h3>Quizzes section</h3>
+                        <p>We will build quiz creation and management here.</p>
+                    </div>
+
+                {% elif active_section == 'assignments' %}
+
+                    <div class="content-heading">
+                        <div>
+                            <h2>Assignments</h2>
+                            <p>Create assignments and manage student submissions.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-section">
+                        <span>▧</span>
+                        <h3>Assignments section</h3>
+                        <p>We will build assignment creation and management here.</p>
+                    </div>
+
+                {% elif active_section == 'announcements' %}
+
+                    <div class="content-heading">
+                        <div>
+                            <h2>Announcements</h2>
+                            <p>Communicate with students registered in this module.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-section">
+                        <span>◉</span>
+                        <h3>Announcements section</h3>
+                        <p>We will build module announcements here.</p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

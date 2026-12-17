@@ -1,0 +1,180 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeachMe | Student Profile</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_profile.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <a href="{% url 'student_home' %}" class="logo">
+            Teach<span>Me</span>
+        </a>
+
+        <div class="header-actions">
+            <a href="#" class="header-icon" aria-label="Notifications">♧</a>
+            <a href="#" class="header-icon" aria-label="Messages">✉</a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN PROFILE CONTENT -->
+    <main class="profile-container">
+
+        <!-- PROFILE HEADER -->
+        <section class="profile-banner">
+
+            <div class="profile-avatar">
+                <span>♙</span>
+            </div>
+
+            <h1>{{ profile.full_name }}</h1>
+
+            <p>Student Account</p>
+
+            <a href="#" class="edit-profile-btn">
+                Edit Profile
+            </a>
+
+        </section>
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-section">
+
+            <div class="section-heading">
+                <h2>Personal Information</h2>
+            </div>
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>Full Name</span>
+                    <p>{{ profile.full_name }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Email Address</span>
+                    <p>{{ request.user.email }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Phone Number</span>
+                    <p>{{ profile.phone_number }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Location</span>
+                    <p>{{ profile.city }}, {{ profile.country }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACADEMIC INFORMATION -->
+        <section class="profile-section">
+
+            <div class="section-heading">
+                <h2>Academic Information</h2>
+            </div>
+
+            <div class="academic-information">
+
+                <div class="information-item">
+                    <span>Institution</span>
+                    <p>{{ profile.institution }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Faculty</span>
+                    <p>{{ profile.faculty }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Course</span>
+                    <p>{{ profile.course }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Study Level</span>
+                    <p>{{ profile.get_study_level_display }}</p>
+                </div>
+
+                <div class="information-item">
+                    <span>Year of Study</span>
+                    <p>{{ profile.year_of_study }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCOUNT SETTINGS -->
+        <section class="profile-section">
+
+            <div class="section-heading">
+                <h2>Account Settings</h2>
+            </div>
+
+            <div class="settings-list">
+
+                <a href="#" class="settings-item">
+                    <span>🔒</span>
+                    <p>Change Password</p>
+                    <span class="arrow">›</span>
+                </a>
+
+                <a href="#" class="settings-item logout-item">
+                    <span>↪</span>
+                    <p>Log Out</p>
+                    <span class="arrow">›</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'student_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'student_dashboard' %}" class="nav-item">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'student_news' %}" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Post</span>
+        </a>
+
+        <a href="{% url 'student_profile' %}" class="nav-item active">
+            <span class="nav-icon">♙</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

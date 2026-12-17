@@ -1,0 +1,166 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Posts | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/guest_post.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="logo">Teach<span>Me</span></div>
+        <span class="header-label">Guest Portal</span>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="posts-container">
+
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">CONTENT MANAGEMENT</p>
+                <h1>My Posts</h1>
+                <p>Manage and keep track of your published articles.</p>
+            </div>
+
+            <a href="{% url 'guest_post' %}" class="create-button">
+                + Create New Post
+            </a>
+        </section>
+
+
+        <!-- POSTS -->
+        <section class="posts-section">
+
+            {% if posts %}
+
+                <div class="posts-grid">
+
+                    {% for post in posts %}
+
+                        <article class="post-card">
+
+                            {% if post.image %}
+                                <div class="post-image">
+                                    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                                </div>
+                            {% else %}
+                                <div class="post-image image-placeholder">
+                                    <span>TeachMe News</span>
+                                </div>
+                            {% endif %}
+
+                            <div class="post-content">
+
+                                <div class="post-top">
+                                    <span class="category">
+                                        {{ post.get_category_display }}
+                                    </span>
+
+                                    {% if post.is_published %}
+                                        <span class="status published">
+                                            Published
+                                        </span>
+                                    {% else %}
+                                        <span class="status draft">
+                                            Draft
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <h2>{{ post.title }}</h2>
+
+                                <p class="post-description">
+                                    {{ post.content|truncatewords:25 }}
+                                </p>
+
+                                <div class="post-date">
+                                    {% if post.published_at %}
+                                        Published {{ post.published_at|date:"d M Y" }}
+                                    {% else %}
+                                        Created {{ post.created_at|date:"d M Y" }}
+                                    {% endif %}
+                                </div>
+
+                                <div class="post-actions">
+
+                                    <a href="{% url 'guest_edit_post' post.id %}"
+                                       class="edit-button">
+                                        Edit Article
+                                    </a>
+
+                                    <a href="{% url 'guest_delete_post' post.id %}"
+                                       class="delete-button">
+                                        Delete
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">📝</div>
+
+                    <h2>You haven't published anything yet</h2>
+
+                    <p>
+                        Your articles will appear here once you publish them.
+                        Start sharing useful information with the TeachMe community.
+                    </p>
+
+                    <a href="{% url 'guest_post' %}" class="create-button">
+                        Create Your First Post
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'guest_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'guest_news' %}" class="nav-item">
+            <span class="nav-icon">📰</span>
+            <span>News</span>
+        </a>
+
+        <a href="{% url 'guest_posts' %}" class="nav-item active">
+            <span class="nav-icon">📝</span>
+            <span>My Posts</span>
+        </a>
+
+        <a href="{% url 'guest_profile' %}" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>
+

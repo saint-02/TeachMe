@@ -1,0 +1,42 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Module | TeachMe</title>
+    <link rel="stylesheet" href="{% static 'css/add_module.css' %}">
+</head>
+<body>
+
+    <main class="module-form-container">
+
+        <div class="form-heading">
+            <h1>Delete Module?</h1>
+            <p>
+                Are you sure you want to delete
+                <strong>{{ module.name }}</strong>?
+            </p>
+            <p>This action cannot be undone.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-actions">
+                <a href="{% url 'tutor_profile' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="delete-module-btn">
+                    Yes, Delete Module
+                </button>
+            </div>
+        </form>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Registration | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/guest_auth.css' %}">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+        <h1>Teach<span>Me</span></h1>
+
+        <div class="welcome-content">
+            <h2>Join the TeachMe Community</h2>
+            <p>
+                Create your guest account and explore educational
+                opportunities, connect with tutors, and share
+                valuable information with the community.
+            </p>
+        </div>
+
+        <div class="auth-footer">
+            Learn. Connect. Grow.
+        </div>
+    </div>
+
+    <div class="auth-right">
+
+        <div class="form-container">
+
+            <div class="form-heading">
+                <h2>Create a Guest Account</h2>
+                <p>Enter your details to get started.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">Email Address</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">Password</label>
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="{% url 'guest_login' %}">Sign in</a>
+            </div>
+
+            <div class="back-home">
+                <a href="{% url 'home' %}">← Back to TeachMe</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_register.css' %}">
+</head>
+
+<body>
+
+    <header class="register-header">
+        <a href="{% url 'home' %}" class="logo">TeachMe</a>
+
+        <a href="{% url 'home' %}" class="back-link">
+            Back to Home
+        </a>
+    </header>
+
+    <main class="register-container">
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="register-heading">
+            <span>JOIN TEACHME</span>
+            <h1>Create Your Student Account</h1>
+            <p>
+                Tell us a little about yourself and your academic journey.
+            </p>
+        </div>
+
+        <form method="POST" class="register-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                <p>Your basic contact and personal details.</p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" id="full_name"
+                               name="full_name"
+                               value="{{ form.full_name.value|default:'' }}"
+                               placeholder="Enter your full name"
+                               required>
+                        {{ form.full_name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               name="email"
+                               value="{{ form.email.value|default:'' }}"
+                               placeholder="example@email.com"
+                               required>
+                        {{ form.email.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+
+                        <div class="phone-input">
+                            <select name="country_code"
+                                    id="country_code" required>
+                                <option value="+264">🇳🇦 +264</option>
+                                <option value="+27">🇿🇦 +27</option>
+                                <option value="+267">🇧🇼 +267</option>
+                                <option value="+260">🇿🇲 +260</option>
+                                <option value="+263">🇿🇼 +263</option>
+                                <option value="+244">🇦🇴 +244</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+1">🇺🇸 +1</option>
+                            </select>
+
+                            <input type="tel" id="phone"
+                                   name="phone"
+                                   value="{{ form.phone.value|default:'' }}"
+                                   placeholder="Enter phone number"
+                                   required>
+                        </div>
+
+                        {{ form.country_code.errors }}
+                        {{ form.phone.errors }}
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ACADEMIC INFORMATION -->
+            <div class="form-section">
+                <h2>Academic Information</h2>
+                <p>Tell us about your current studies.</p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="institution">
+                            School / Institution
+                        </label>
+                        <input type="text" id="institution"
+                               name="institution"
+                               value="{{ form.institution.value|default:'' }}"
+                               placeholder="Enter your institution"
+                               required>
+                        {{ form.institution.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="study_level">Study Level</label>
+
+                        <select id="study_level"
+                                name="study_level" required>
+
+                            <option value="">Select study level</option>
+
+                            <option value="secondary"
+                                {% if form.study_level.value == 'secondary' %}selected{% endif %}>
+                                Secondary School
+                            </option>
+
+                            <option value="certificate"
+                                {% if form.study_level.value == 'certificate' %}selected{% endif %}>
+                                Certificate
+                            </option>
+
+                            <option value="diploma"
+                                {% if form.study_level.value == 'diploma' %}selected{% endif %}>
+                                Diploma
+                            </option>
+
+                            <option value="bachelors"
+                                {% if form.study_level.value == 'bachelors' %}selected{% endif %}>
+                                Bachelor's Degree
+                            </option>
+
+                            <option value="honours"
+                                {% if form.study_level.value == 'honours' %}selected{% endif %}>
+                                Honours Degree
+                            </option>
+
+                            <option value="other"
+                                {% if form.study_level.value == 'other' %}selected{% endif %}>
+                                Other
+                            </option>
+
+                        </select>
+
+                        {{ form.study_level.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course / Programme</label>
+                        <input type="text" id="course"
+                               name="course"
+                               value="{{ form.course.value|default:'' }}"
+                               placeholder="e.g. Software Development"
+                               required>
+                        {{ form.course.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year_of_study">
+                            Year of Study / Grade
+                        </label>
+                        <input type="text" id="year_of_study"
+                               name="year_of_study"
+                               value="{{ form.year_of_study.value|default:'' }}"
+                               placeholder="e.g. Year 1 or Grade 12"
+                               required>
+                        {{ form.year_of_study.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faculty">Faculty / Department</label>
+                        <input type="text" id="faculty"
+                               name="faculty"
+                               value="{{ form.faculty.value|default:'' }}"
+                               placeholder="Enter faculty or department">
+                        {{ form.faculty.errors }}
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- LOCATION -->
+            <div class="form-section">
+                <h2>Location</h2>
+                <p>Where are you currently based?</p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country"
+                               name="country"
+                               value="{{ form.country.value|default:'' }}"
+                               placeholder="Enter your country"
+                               required>
+                        {{ form.country.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Town / City</label>
+                        <input type="text" id="city"
+                               name="city"
+                               value="{{ form.city.value|default:'' }}"
+                               placeholder="Enter your town or city"
+                               required>
+                        {{ form.city.errors }}
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ACCOUNT SECURITY -->
+            <div class="form-section">
+                <h2>Account Security</h2>
+                <p>Create your TeachMe login details.</p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username"
+                               name="username"
+                               value="{{ form.username.value|default:'' }}"
+                               placeholder="Choose a username"
+                               required>
+                        {{ form.username.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                               name="password"
+                               placeholder="Create a password"
+                               required>
+                        {{ form.password.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">
+                            Confirm Password
+                        </label>
+                        <input type="password" id="confirm_password"
+                               name="confirm_password"
+                               placeholder="Confirm your password"
+                               required>
+                        {{ form.confirm_password.errors }}
+                    </div>
+
+                </div>
+            </div>
+
+            <button type="submit" class="register-button">
+                Create Student Account
+            </button>
+
+            <p class="login-prompt">
+                Already have an account?
+                <a href="{% url 'student_login' %}">Login</a>
+            </p>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

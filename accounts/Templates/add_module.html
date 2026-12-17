@@ -1,0 +1,97 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Module | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/add_module.css' %}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <header class="page-header">
+        <a href="{% url 'tutor_profile' %}" class="back-link">
+            &larr; Back to Profile
+        </a>
+
+        <h1>Add a New Module</h1>
+        <p>Share the subjects you teach with potential students.</p>
+    </header>
+
+    <main class="form-container">
+
+        <div class="form-heading">
+            <h2>Module Information</h2>
+            <p>Complete the details below to add a module to your profile.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-message">
+                    Please correct the errors below.
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Module Name</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.category.id_for_label }}">Category</label>
+                {{ form.category }}
+                {{ form.category.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.learning_outcomes.id_for_label }}">
+                    Learning Outcomes
+                </label>
+                <small>What should students expect to learn?</small>
+                {{ form.learning_outcomes }}
+                {{ form.learning_outcomes.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.teaching_method.id_for_label }}">
+                    Lesson Format
+                </label>
+                {{ form.teaching_method }}
+                {{ form.teaching_method.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.price.id_for_label }}">Price</label>
+                <small>Enter the price for this module in Namibian dollars (N$).</small>
+                {{ form.price }}
+                {{ form.price.errors }}
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'tutor_profile' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="save-btn">
+                    Add Module
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>

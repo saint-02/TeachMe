@@ -1,0 +1,244 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Registration | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/tutor_register.css' %}">
+</head>
+
+<body>
+
+<div class="registration-container">
+
+    <div class="registration-header">
+        <a href="/" class="logo">Teach<span>Me</span></a>
+        <h1>Join TeachMe as a Tutor</h1>
+        <p>Create your account and showcase your professional teaching profile.</p>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST" class="registration-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- ACCOUNT DETAILS -->
+        <section class="form-section">
+            <div class="section-heading">
+                <span>01</span>
+                <div>
+                    <h2>Account Details</h2>
+                    <p>Your basic account information.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">First name</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}">Last name</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">Email address</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.confirm_password.id_for_label }}">Confirm password</label>
+                    {{ form.confirm_password }}
+                    {{ form.confirm_password.errors }}
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL INFORMATION -->
+        <section class="form-section">
+            <div class="section-heading">
+                <span>02</span>
+                <div>
+                    <h2>Professional Information</h2>
+                    <p>Introduce yourself and your professional background.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.professional_title.id_for_label }}">Professional title</label>
+                    {{ form.professional_title }}
+                    {{ form.professional_title.errors }}
+                    <small>Example: Mathematics Tutor, Software Developer.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.profession.id_for_label }}">Profession</label>
+                    {{ form.profession }}
+                    {{ form.profession.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.current_organisation.id_for_label }}">Current organisation</label>
+                    {{ form.current_organisation }}
+                    {{ form.current_organisation.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.phone_number.id_for_label }}">Phone number</label>
+                    {{ form.phone_number }}
+                    {{ form.phone_number.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.country.id_for_label }}">Country</label>
+                    {{ form.country }}
+                    {{ form.country.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.city.id_for_label }}">City</label>
+                    {{ form.city }}
+                    {{ form.city.errors }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.professional_summary.id_for_label }}">Professional summary</label>
+                    {{ form.professional_summary }}
+                    {{ form.professional_summary.errors }}
+                    <small>Tell students about yourself, your background and what makes you a good tutor.</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS AND EXPERIENCE -->
+        <section class="form-section">
+            <div class="section-heading">
+                <span>03</span>
+                <div>
+                    <h2>Skills and Experience</h2>
+                    <p>Show students what you know and what you have done.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="{{ form.skills.id_for_label }}">Professional skills</label>
+                    {{ form.skills }}
+                    {{ form.skills.errors }}
+                    <small>Separate skills with commas. Example: Python, SQL, Web Development.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.years_of_experience.id_for_label }}">Years of experience</label>
+                    {{ form.years_of_experience }}
+                    {{ form.years_of_experience.errors }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.teaching_experience.id_for_label }}">Teaching experience</label>
+                    {{ form.teaching_experience }}
+                    {{ form.teaching_experience.errors }}
+                    <small>Include previous institutions, tutoring experience and relevant work.</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TEACHING INFORMATION -->
+        <section class="form-section">
+            <div class="section-heading">
+                <span>04</span>
+                <div>
+                    <h2>Teaching Information</h2>
+                    <p>Tell students how you conduct your lessons.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="{{ form.teaching_methodology.id_for_label }}">Teaching methodology</label>
+                    {{ form.teaching_methodology }}
+                    {{ form.teaching_methodology.errors }}
+                    <small>Explain how you help students understand and master subjects.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.teaching_languages.id_for_label }}">Teaching languages</label>
+                    {{ form.teaching_languages }}
+                    {{ form.teaching_languages.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.teaching_levels.id_for_label }}">Teaching levels</label>
+                    {{ form.teaching_levels }}
+                    {{ form.teaching_levels.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.lesson_format.id_for_label }}">Lesson format</label>
+                    {{ form.lesson_format }}
+                    {{ form.lesson_format.errors }}
+                </div>
+
+            </div>
+        </section>
+
+        <div class="form-footer">
+            <p>By creating an account, you agree to use TeachMe responsibly and provide accurate information.</p>
+
+            <button type="submit" class="submit-button">
+                Create Tutor Account
+            </button>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="{% url 'tutor_login' %}">Log in</a>
+            </p>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

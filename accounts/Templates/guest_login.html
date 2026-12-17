@@ -1,0 +1,98 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Login | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/guest_auth.css' %}">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+        <h1>Teach<span>Me</span></h1>
+
+        <div class="welcome-content">
+            <h2>Welcome Back!</h2>
+            <p>
+                Sign in to continue exploring educational opportunities,
+                discovering tutors and sharing valuable information
+                with the TeachMe community.
+            </p>
+        </div>
+
+        <div class="auth-footer">
+            Learn. Connect. Grow.
+        </div>
+    </div>
+
+    <div class="auth-right">
+
+        <div class="form-container">
+
+            <div class="form-heading">
+                <h2>Guest Login</h2>
+                <p>Enter your account details to continue.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="error-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'guest_register' %}">Create Account</a>
+            </div>
+
+            <div class="back-home">
+                <a href="{% url 'home' %}">← Back to TeachMe</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

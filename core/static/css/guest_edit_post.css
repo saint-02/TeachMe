@@ -1,0 +1,313 @@
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f8fc;
+    color: #263445;
+    padding-bottom: 100px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.top-header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.top-header h2 {
+    font-size: 25px;
+    color: #172b4d;
+    font-weight: 800;
+}
+
+.top-header h2 span {
+    color: #1677e8;
+}
+
+.top-header a {
+    text-decoration: none;
+    color: #1677e8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.create-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #1677e8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.page-heading h1 {
+    color: #172b4d;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.page-heading p:last-child {
+    color: #8793a2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FORM CARD
+========================= */
+
+.form-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e8edf3;
+    box-shadow: 0 8px 25px rgba(20, 60, 100, 0.04);
+}
+
+
+/* =========================
+   FORM GROUPS
+========================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    color: #263445;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #263445;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1677e8;
+    box-shadow: 0 0 0 3px rgba(22, 119, 232, 0.08);
+}
+
+
+/* =========================
+   CURRENT IMAGE
+========================= */
+
+.form-group img {
+    display: block;
+    max-width: 180px;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e8edf3;
+    margin: 12px 0;
+}
+
+.form-group small {
+    display: block;
+    color: #8793a2;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+
+/* =========================
+   ERROR MESSAGES
+========================= */
+
+.error-message,
+.form-group ul.errorlist {
+    color: #d94343;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.error-message {
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   FORM ACTIONS
+========================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f5;
+}
+
+.cancel-btn,
+.publish-btn {
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+.cancel-btn {
+    background: #eaf3ff;
+    color: #1677e8;
+}
+
+.cancel-btn:hover {
+    background: #d8e9ff;
+}
+
+.publish-btn {
+    background: #1677e8;
+    color: #ffffff;
+}
+
+.publish-btn:hover {
+    background: #075fc4;
+}
+
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    padding: 13px 20px;
+    border-top: 1px solid #e8edf3;
+    z-index: 100;
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #8793a2;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.bottom-nav a:hover,
+.bottom-nav a.active {
+    color: #1677e8;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    .top-header {
+        padding: 15px 5%;
+    }
+
+    .top-header h2 {
+        font-size: 21px;
+    }
+
+    .create-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .publish-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .bottom-nav {
+        justify-content: space-around;
+        gap: 0;
+        padding: 12px 5px;
+    }
+
+}

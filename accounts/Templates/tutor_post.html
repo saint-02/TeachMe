@@ -1,0 +1,116 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Posts | TeachMe</title>
+    <link rel="stylesheet" href="{% static 'css/tutor_post.css' %}">
+</head>
+
+<body>
+
+<header class="top-header">
+    <a href="{% url 'tutor_home' %}" class="logo">Teach<span>Me</span></a>
+
+    <div class="header-actions">
+        <a href="#" title="Notifications">🔔</a>
+        <a href="#" title="Messages">✉</a>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <div>
+            <h1>My Posts</h1>
+            <p>Create and manage your educational articles and updates.</p>
+        </div>
+
+        <a href="{% url 'tutor_create_post' %}" class="create-button">
+            + Create Post
+        </a>
+    </div>
+
+    <section class="posts-container">
+
+        {% for post in posts %}
+
+            <article class="post-card">
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-image">
+                {% else %}
+                    <div class="post-image-placeholder">No Image</div>
+                {% endif %}
+
+                <div class="post-details">
+
+                    <div class="post-meta">
+                        <span>{{ post.get_category_display }}</span>
+
+                        {% if post.is_published %}
+                            <span class="published-status">Published</span>
+                        {% else %}
+                            <span class="draft-status">Draft</span>
+                        {% endif %}
+                    </div>
+
+                    <h2>{{ post.title }}</h2>
+
+                    <p class="post-excerpt">
+                        {{ post.content|truncatewords:25 }}
+                    </p>
+
+                    <p class="post-date">
+                        Created: {{ post.created_at|date:"d M Y" }}
+                    </p>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-posts">
+                <h2>You haven't created any posts yet.</h2>
+                <p>Share educational content, learning tips and important updates with the TeachMe community.</p>
+
+                <a href="{% url 'tutor_create_post' %}" class="create-button">
+                    Create Your First Post
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<nav class="bottom-navigation">
+
+    <a href="{% url 'tutor_home' %}" class="nav-item">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="{% url 'tutor_dashboard' %}" class="nav-item">
+        <span>▦</span>
+        Dashboard
+    </a>
+
+    <a href="{% url 'tutor_posts' %}" class="nav-item active">
+        <span>▤</span>
+        Post
+    </a>
+
+    <a href="{% url 'tutor_profile' %}" class="nav-item">
+        <span>♙</span>
+        Profile
+    </a>
+
+</nav>
+
+</body>
+</html>

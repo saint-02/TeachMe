@@ -1,0 +1,120 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeachMe | Student Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <header class="top-header">
+
+        <a href="{% url 'student_home' %}" class="logo">
+            <span>Teach</span>Me
+        </a>
+
+        <div class="header-actions">
+
+            <!-- Notifications -->
+            <a href="#" class="header-icon" title="Notifications">
+                <i class="icon">♧</i>
+            </a>
+
+            <!-- Messages -->
+            <a href="#" class="header-icon message-icon" title="Messages">
+                <i class="icon">✉</i>
+
+                <!-- Show this indicator when unread messages exist -->
+                <span class="message-indicator"></span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <section class="dashboard-heading">
+
+            <div>
+                <p class="page-label">STUDENT PORTAL</p>
+
+                <h1>My Learning Modules</h1>
+
+                <p class="page-description">
+                    Access the modules you are registered for.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Registered Modules -->
+        <section class="modules-section">
+
+            <div class="modules-grid">
+
+                <!-- Registered module cards will be displayed here -->
+
+                <div class="empty-modules">
+
+                    <div class="empty-icon">📚</div>
+
+                    <h3>No modules registered yet</h3>
+
+                    <p>
+                        You haven't registered for any learning modules.
+                        Explore tutors on the Home page to discover
+                        learning opportunities.
+                    </p>
+
+                    <a href="{% url 'student_home' %}" class="explore-btn">
+                        Explore Tutors
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'student_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'student_dashboard' %}" class="nav-item active">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        
+        <a href="{% url 'student_news' %}" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Post</span>
+
+        <a href="{% url 'student_profile' %}" class="nav-item">
+            <span class="nav-icon">♙</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

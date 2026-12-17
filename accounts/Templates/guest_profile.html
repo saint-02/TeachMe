@@ -1,0 +1,226 @@
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | TeachMe</title>
+
+    <link rel="stylesheet" href="{% static 'css/guest_profile.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="logo">Teach<span>Me</span></div>
+        <span class="header-label">Guest Portal</span>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="profile-container">
+
+        <div class="page-heading">
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h1>My Profile</h1>
+            <p>View and manage your TeachMe profile.</p>
+        </div>
+
+
+        <!-- PROFILE OVERVIEW -->
+        <section class="profile-overview">
+
+            <div class="profile-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div class="profile-main-info">
+                <h2>{{ request.user.username }}</h2>
+                <p>{{ request.user.email }}</p>
+                <span class="guest-badge">Guest Account</span>
+            </div>
+
+            <button type="button" class="edit-button" id="editButton"
+                    onclick="showEditForm()">
+                Edit Profile
+            </button>
+
+        </section>
+
+
+        <!-- SUCCESS / ERROR MESSAGES -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- PROFILE DETAILS -->
+        <section class="profile-details" id="profileDetails">
+
+            <div class="section-heading">
+                <h3>Personal Information</h3>
+                <p>Your registered account information.</p>
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Username</span>
+                    <strong>{{ request.user.username }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <strong>{{ request.user.email }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Account Type</span>
+                    <strong>Guest</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Member Since</span>
+                    <strong>{{ request.user.date_joined|date:"d M Y" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EDIT PROFILE FORM -->
+        <section class="edit-profile-card" id="editProfileCard">
+
+            <div class="section-heading">
+                <h3>Edit Personal Information</h3>
+                <p>Update your username and email address.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">
+                        Email Address
+                    </label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button"
+                            onclick="hideEditForm()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-button">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ACCOUNT ACTIVITY -->
+        <section class="activity-section">
+
+            <div class="section-heading">
+                <h3>My Activity</h3>
+                <p>Your contribution to the TeachMe community.</p>
+            </div>
+
+            <div class="activity-card">
+
+                <div class="activity-icon">📝</div>
+
+                <div>
+                    <h2>{{ published_posts_count }}</h2>
+                    <p>Articles Published</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <a href="{% url 'guest_home' %}" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'guest_news' %}" class="nav-item">
+            <span class="nav-icon">📰</span>
+            <span>News</span>
+        </a>
+
+        <a href="{% url 'guest_posts' %}" class="nav-item">
+            <span class="nav-icon">📝</span>
+            <span>My Posts</span>
+        </a>
+
+        <a href="{% url 'guest_profile' %}" class="nav-item active">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+
+    <!-- EDIT PROFILE SCRIPT -->
+    <script>
+        const profileDetails = document.getElementById("profileDetails");
+        const editProfileCard = document.getElementById("editProfileCard");
+        const editButton = document.getElementById("editButton");
+
+        function showEditForm() {
+            profileDetails.style.display = "none";
+            editProfileCard.style.display = "block";
+            editButton.style.display = "none";
+        }
+
+        function hideEditForm() {
+            editProfileCard.style.display = "none";
+            profileDetails.style.display = "block";
+            editButton.style.display = "inline-block";
+        }
+
+        {% if form.errors %}
+            showEditForm();
+        {% endif %}
+    </script>
+
+</body>
+</html>

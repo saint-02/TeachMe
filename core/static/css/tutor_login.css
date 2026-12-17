@@ -1,0 +1,145 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.logo {
+    display: inline-block;
+    font-size: 30px;
+    font-weight: 800;
+    color: #183b70;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #2477e8;
+}
+
+.login-card {
+    background: white;
+    padding: 38px 32px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(20, 50, 90, 0.07);
+    text-align: left;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-heading h1 {
+    color: #183b70;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.login-heading p {
+    color: #8290a3;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #35445a;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4ef;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #2477e8;
+    box-shadow: 0 0 0 3px rgba(36, 119, 232, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #2477e8;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #185fbe;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.message.success {
+    background: #e8f7ed;
+    color: #24733b;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #718096;
+}
+
+.login-footer a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #2477e8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+}
